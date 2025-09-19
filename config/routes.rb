@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :registrations, only: [:new, :create]
   resource :session
   resources :passwords, param: :token
   resources :books do
