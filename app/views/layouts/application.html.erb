@@ -27,7 +27,7 @@
     <% if authenticated? %>
       <%= button_to "Log out", session_path, method: :delete, data: { 'turbo-confirm' => 'Log out?' } %>
     <% else %>
-      <%= link_to "Log in", new_session_path %>
+      <%= button_to "Log in", new_session_path, method: :get %>
     <% end %>
     <%= yield %>
   </body>
