@@ -3,7 +3,7 @@
 <%= render @book %>
 
 <div>
-  <% if @book.rented? && @book.user == Current.user %>
+  <% if @book.rented? && policy(@book).is_renter? %>
     <%= button_to "Return Book", return_book_path(@book), method: :post, data: { 'turbo-confirm' => 'Return this book?' } %>
   <% elsif !@book.rented? %>
     <% if @user != nil %>

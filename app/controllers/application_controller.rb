@@ -1,3 +1,4 @@
+include Pundit
 class ApplicationController < ActionController::Base
   before_action :set_user
 

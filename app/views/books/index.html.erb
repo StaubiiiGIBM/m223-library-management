@@ -30,10 +30,12 @@
             <%= button_to book_path(book), method: :get, title: "Open", class: "icon-button" do %>
               &#128214;
             <% end %>
-            <% if @user&.admin? %>
+            <% if policy(book).edit? %>
               <%= button_to edit_book_path(book), method: :get, title: "Edit", class: "icon-button" do %>
                 &#9998;
               <% end %>
+            <% end %>
+            <% if policy(book).destroy? %>
               <%= button_to book_path(book), method: :delete, data: { 'turbo-confirm' => 'Delete this book?' }, title: "Delete", class: "icon-button" do %>
                 &#128465;
               <% end %>
@@ -45,6 +47,6 @@
   </tbody>
 </table>
 
-<% if @user&.admin? %>
+<% if policy(Book).create? %>
   <%= button_to "New book", new_book_path, method: :get %>
 <% end %>

@@ -3,6 +3,7 @@ class BooksController < ApplicationController
     before_action :set_book, only: [:show, :edit, :update, :destroy, :rent, :return]
 
     def return
+        authorize @book, :return?
         if @book.rented? && @book.user == Current.user
             @book.set_returned
             if @book.save
@@ -15,16 +16,18 @@ class BooksController < ApplicationController
         end
     end
 
-    def index   
+    def index
+        authorize Book
         @books = Book.all
     end
 
     def show
+        authorize @book
         @user = current_user
     end
 
     def rent
-        @book = Book.find(params[:id])
+        authorize @book, :rent?
         if !@book.rented?
             @book.set_rented
             if @book.save
@@ -38,24 +41,28 @@ class BooksController < ApplicationController
     end
 
     def new
+        authorize Book
         @book = Book.new
     end
 
     def create
+        authorize Book
         @book = Book.new(book_params)
         @book.status = "Available"
 
         if @book.save
             redirect_to @book, status: :see_other
-        else 
+        else
             render :new, status: :unprocessable_entity
         end
     end
 
     def edit
+        authorize @book
     end
 
     def update
+        authorize @book
         if @book.update(book_params)
             redirect_to @book
         else
@@ -64,6 +71,7 @@ class BooksController < ApplicationController
     end
 
     def destroy
+        authorize @book
         @book.destroy
         redirect_to books_path
     end
