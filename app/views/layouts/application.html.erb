@@ -23,13 +23,24 @@
   </head>
 
   <body>
-    <p> Currently logged in as <%= @user&.email_address || "Guest" %></p>
-      <% if authenticated? %>
-        <%= button_to "Log out", session_path, method: :delete, data: { 'turbo-confirm' => 'Log out?' } %>
-      <% else %>
-        <%= link_to "Log in", new_session_path %>
-        <%= link_to "Register", new_registration_path %>
-      <% end %>
+    <H1>Library Management</H1>
+  <% unless request.path == new_session_path || request.path.start_with?(registrations_path) %>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1em;">
+        <div class="Login-Buttons" style="display: flex; gap: 0.5em;">
+          <% if authenticated? %>
+            <%= button_to "Log out", session_path, method: :delete, data: { 'turbo-confirm' => 'Log out?' } %>
+          <% else %>
+            <%= button_to "Log in", new_session_path, method: :get %>
+            <%= button_to "Register", new_registration_path, method: :get %>
+          <% end %>
+        </div>
+        <span style="margin-left: auto;">Currently logged in as <%= @user&.email_address || "a Guest" %></span>
+      </div>
+      <nav>
+        <%= button_to "Books", books_path, method: :get %>
+      </nav>
+    <% end %>
     <%= yield %>
+    
   </body>
 </html>

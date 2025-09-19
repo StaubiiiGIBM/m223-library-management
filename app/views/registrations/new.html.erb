@@ -34,3 +34,7 @@
     <%= form.submit "Register" %>
   </div>
 <% end %>
+ <div style="margin-top: 1em; display: flex; gap: 0.5em;">
+  <%= button_to "Sign in", new_session_path, method: :get %>
+  <%= button_to "Continue as Guest", books_path, method: :get %>
+</div>
