@@ -1,7 +1,11 @@
 Rails.application.routes.draw do
+  namespace :admin do
+    resources :users, only: [:index, :edit, :update, :destroy]
+  end
   resources :registrations, only: [:new, :create]
   resource :session
   resources :passwords, param: :token
+  resource :user, only: [:show]
   resources :books do
     member do
       post 'rent', to: 'books#rent', as: :rent

@@ -18,3 +18,9 @@ User.find_or_create_by!(email_address: 'seconduser@test.ch') do |u|
 	u.first_name = 'Second'
 	u.last_name = 'User'
 end
+User.find_or_create_by!(email_address: 'admin@test.ch') do |u|
+	u.password = 'admin'
+	u.first_name = 'Admin'
+	u.last_name = 'User'
+	u.admin = true
+end
