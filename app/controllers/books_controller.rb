@@ -48,7 +48,7 @@ class BooksController < ApplicationController
         if @book.save
             redirect_to @book, status: :see_other
         else 
-            render :new
+            render :new, status: :unprocessable_entity
         end
     end
 
@@ -59,7 +59,7 @@ class BooksController < ApplicationController
         if @book.update(book_params)
             redirect_to @book
         else
-            render :edit
+            render :edit, status: :unprocessable_entity
         end
     end
 

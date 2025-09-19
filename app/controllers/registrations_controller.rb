@@ -10,7 +10,7 @@ class RegistrationsController < ApplicationController
     if @user.save
       redirect_to new_session_path, notice: "Registration successful. Please log in."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
