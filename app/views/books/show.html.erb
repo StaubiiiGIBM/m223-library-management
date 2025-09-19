@@ -3,8 +3,16 @@
 <%= render @book %>
 
 <div>
+  <% if @book.rented? && @book.user == Current.user %>
+    <%= button_to "Return Book", return_book_path(@book), method: :post, data: { 'turbo-confirm' => 'Return this book?' } %>
+  <% elsif !@book.rented? %>
+    <% if @user != nil %>
+      <%= button_to "Rent this book", rent_book_path(@book), method: :post, data: { 'turbo-confirm' => 'Rent this book?' } %>
+    <% else %>
+      <p> You need to be logged in to rent this book. </p>
+    <% end %>
+  <% end %>
   <%= link_to "Edit this book", edit_book_path(@book) %> |
   <%= link_to "Back to books", books_path %>
-
   <%= button_to "Destroy this book", @book, method: :delete %>
 </div>

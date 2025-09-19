@@ -23,6 +23,12 @@
   </head>
 
   <body>
+    <p> Currently logged in as <%= @user&.email_address || "Guest" %></p>
+    <% if authenticated? %>
+      <%= button_to "Log out", session_path, method: :delete, data: { 'turbo-confirm' => 'Log out?' } %>
+    <% else %>
+      <%= link_to "Log in", new_session_path %>
+    <% end %>
     <%= yield %>
   </body>
 </html>

@@ -9,4 +9,18 @@
     <%= book.description %>
   </p>
 
+  <p>
+    <strong>Status:</strong>
+    <%= book.status %>
+  </p>
+
+  <p>
+    <strong>Last Rented:</strong>
+    <%= book.last_rented || "N/A" %>
+  </p>
+
+  <p>
+    <strong>Rented by:</strong>
+    <%= book.user&.email_address || "N/A" %>
+  </p>
 </div>

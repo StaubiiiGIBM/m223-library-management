@@ -1,2 +1,80 @@
 class BooksController < ApplicationController
+    skip_before_action :require_authentication, only: [:index, :show]
+    before_action :set_book, only: [:show, :edit, :update, :destroy, :rent, :return]
+
+    def return
+        if @book.rented? && @book.user == Current.user
+            @book.set_returned
+            if @book.save
+                redirect_to @book, notice: "Book returned successfully."
+            else
+                redirect_to @book, alert: "Failed to return the book."
+            end
+        else
+            redirect_to @book, alert: "You cannot return this book."
+        end
+    end
+
+    def index   
+        @books = Book.all
+    end
+
+    def show
+        @user = current_user
+    end
+
+    def rent
+        @book = Book.find(params[:id])
+        if !@book.rented?
+            @book.set_rented
+            if @book.save
+                redirect_to @book, notice: "You have successfully rented the book."
+            else
+                redirect_to @book, alert: "Failed to rent the book."
+            end
+        else
+            redirect_to @book, alert: "Book is not available for rent."
+        end
+    end
+
+    def new
+        @book = Book.new
+    end
+
+    def create
+        @book = Book.new(book_params)
+        @book.status = "Available"
+
+        if @book.save
+            redirect_to @book, status: :see_other
+        else 
+            render :new
+        end
+    end
+
+    def edit
+    end
+
+    def update
+        if @book.update(book_params)
+            redirect_to @book
+        else
+            render :edit
+        end
+    end
+
+    def destroy
+        @book.destroy
+        redirect_to books_path
+    end
+
+    private
+
+    def set_book
+        @book = Book.find(params[:id])
+    end
+
+    def book_params
+        params.require(:book).permit(:title, :description)
+    end
 end
