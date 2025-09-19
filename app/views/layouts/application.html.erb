@@ -27,26 +27,28 @@
   <body>
     <H1>Library Management</H1>
   <% unless request.path == new_session_path || request.path.start_with?(registrations_path) %>
-      <div class="header">
-        <div class="Login-Buttons">
-          <% if authenticated? %>
-            <%= button_to "My Profile", user_path, method: :get, class: "button" %>
-            <%= button_to "Log out", session_path, method: :delete, data: { 'turbo-confirm' => 'Log out?' }, class: "button" %>
-          <% else %>
-            <%= button_to "Log in", new_session_path, method: :get, class: "button" %>
-            <%= button_to "Register", new_registration_path, method: :get, class: "button" %>
-          <% end %>
-        </div>
-        <span class="user-info">Currently logged in as <%= @user&.email_address || "a Guest" %></span>
-      </div>
-      <nav>
-        <div class="nav-buttons">
+      <div class="main-nav-row">
+        <nav class="nav-buttons">
           <%= button_to "Books", books_path, method: :get, class: "button" %>
           <% if authenticated? && @user.admin? %>
             <%= button_to "Users", admin_users_path, method: :get, class: "button" %>
           <% end %>
+          <% if authenticated? %>
+            <%= button_to "My Profile", user_path, method: :get, class: "button" %>
+          <% end %>
+        </nav>
+        <div class="header">
+          <span class="user-info">Currently logged in as <%= @user&.email_address || "a Guest" %></span>
+          <div class="Login-Buttons">
+            <% if authenticated? %>
+              <%= button_to "Log out", session_path, method: :delete, data: { 'turbo-confirm' => 'Log out?' }, class: "button" %>
+            <% else %>
+              <%= button_to "Log in", new_session_path, method: :get, class: "button" %>
+              <%= button_to "Register", new_registration_path, method: :get, class: "button" %>
+            <% end %>
+          </div>
         </div>
-      </nav>
+      </div>
     <% end %>
     <%= yield %>
     

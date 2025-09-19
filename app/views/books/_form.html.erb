@@ -1,27 +1,32 @@
-<%= form_with(model: book, local: true) do |form| %>
+<%= form_with(model: book, local: true, html: { class: "books-form" }) do |form| %>
   <% if book.errors.any? %>
-    <div style="color: red">
+    <div id="error_explanation">
       <h2><%= pluralize(book.errors.count, "error") %> prohibited this book from being saved:</h2>
-
       <ul>
-        <% book.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
+      <% book.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
       </ul>
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
+  <div class="field">
+    <%= form.label :title %>
     <%= form.text_field :title %>
   </div>
 
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.textarea :description %>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_area :description %>
   </div>
 
-  <div>
-    <%= form.submit %>
-  </div>
+    <div class="actions" style="text-align: left; display: flex; gap: 0.5em;">
+      <%= form.submit %>
+      <% if defined?(show_book_path) && show_book_path %>
+        <%= button_to "Show this book", show_book_path, method: :get %>
+      <% end %>
+  <%= link_to "Cancel", books_path, class: "button" %>
+    </div>
 <% end %>
+

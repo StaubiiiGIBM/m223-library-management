@@ -12,7 +12,5 @@
       <p> You need to be logged in to rent this book. </p>
     <% end %>
   <% end %>
-  <%= link_to "Edit this book", edit_book_path(@book) %> |
-  <%= link_to "Back to books", books_path %>
-  <%= button_to "Destroy this book", @book, method: :delete %>
+  <%= button_to "Back to books", books_path, method: :get %>
 </div>

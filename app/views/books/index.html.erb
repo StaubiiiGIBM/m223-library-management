@@ -4,13 +4,47 @@
 
 <h1>Books</h1>
 
-<div id="books">
-  <% @books.each do |book| %>
-    <%= render book %>
-    <p>
-      <%= link_to "Show this book", book %>
-    </p>
-  <% end %>
-</div>
+<table class="books-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th style="width: 1%; white-space: nowrap;">Available?</th>
+      <th style="width: 1%; white-space: nowrap;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @books.each do |book| %>
+      <tr>
+        <td><%= book.title %></td>
+        <td><%= book.description %></td>
+        <td style="text-align: center;">
+          <% if book.status == "Available" %>
+            &#x2714;
+          <% else %>
+            &#x2718;
+          <% end %>
+        </td>
+        <td>
+          <div class="action-buttons" style="display: flex; gap: 0.5em; justify-content: flex-start;">
+            <%= button_to book_path(book), method: :get, title: "Open", class: "icon-button" do %>
+              &#128214;
+            <% end %>
+            <% if @user&.admin? %>
+              <%= button_to edit_book_path(book), method: :get, title: "Edit", class: "icon-button" do %>
+                &#9998;
+              <% end %>
+              <%= button_to book_path(book), method: :delete, data: { 'turbo-confirm' => 'Delete this book?' }, title: "Delete", class: "icon-button" do %>
+                &#128465;
+              <% end %>
+            <% end %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
 
-<%= link_to "New book", new_book_path %>
+<% if @user&.admin? %>
+  <%= button_to "New book", new_book_path, method: :get %>
+<% end %>

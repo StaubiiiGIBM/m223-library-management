@@ -1,6 +1,24 @@
 <h1>Your Profile</h1>
-<ul>
-  <li><strong>Email:</strong> <%= @user.email_address %></li>
-  <li><strong>First Name:</strong> <%= @user.first_name %></li>
-  <li><strong>Last Name:</strong> <%= @user.last_name %></li>
-</ul>
+<div class="user-details">
+  <div class="field">
+    <label>Name</label>
+    <div><%= @user.first_name %> <%= @user.last_name %></div>
+  </div>
+  <div class="field">
+    <label>Email</label>
+    <div><%= @user.email_address %></div>
+  </div>
+  <div class="field">
+    <label>First Name</label>
+    <div><%= @user.first_name %></div>
+  </div>
+  <div class="field">
+    <label>Last Name</label>
+    <div><%= @user.last_name %></div>
+  </div>
+  <div class="field">
+    <label>Role</label>
+    <div><%= @user.admin? ? "Admin" : "User" %></div>
+  </div>
+</div>
+

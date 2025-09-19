@@ -1,26 +1,19 @@
-<div id="<%= dom_id book %>">
-  <p>
-    <strong>Title:</strong>
-    <%= book.title %>
-  </p>
-
-  <p>
-    <strong>Description:</strong>
-    <%= book.description %>
-  </p>
-
-  <p>
-    <strong>Status:</strong>
-    <%= book.status %>
-  </p>
-
-  <p>
-    <strong>Last Rented:</strong>
-    <%= book.last_rented || "N/A" %>
-  </p>
-
-  <p>
-    <strong>Rented by:</strong>
-    <%= book.user&.email_address || "N/A" %>
-  </p>
+<h2 style="margin-bottom: 1em;"> <%= book.title %> </h2>
+<div class="books-form" style="padding-bottom: 1em;">
+  <div class="field">
+    <label>Description</label>
+    <div><%= book.description %></div>
+  </div>
+  <div class="field">
+    <label>Status</label>
+    <div><%= book.status %></div>
+  </div>
+  <div class="field">
+    <label>Last Rented</label>
+    <div><%= book.last_rented || "N/A" %></div>
+  </div>
+  <div class="field">
+    <label>Rented by</label>
+    <div><%= book.user&.email_address || "N/A" %></div>
+  </div>
 </div>

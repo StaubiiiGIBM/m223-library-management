@@ -1,6 +1,7 @@
 .nav-buttons {
   display: flex;
   gap: 0.5em;
+  width: max-content;
 }
 
 .nav-buttons .button {

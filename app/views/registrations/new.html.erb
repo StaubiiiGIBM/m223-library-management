@@ -13,28 +13,27 @@
   </div>
 <% end %>
 
-<%= form_with(model: @user, url: registrations_path, local: true) do |form| %>
-  <div>
-    <%= form.label :email_address %><br>
+<%= form_with(model: @user, url: registrations_path, local: true, html: { class: "registration-form" }) do |form| %>
+  <div class="field">
+    <%= form.label :email_address %>
     <%= form.text_field :email_address %>
   </div>
-  <div>
-    <%= form.label :password %><br>
+  <div class="field">
+    <%= form.label :password %>
     <%= form.password_field :password %>
   </div>
-  <div>
-    <%= form.label :first_name %><br>
+  <div class="field">
+    <%= form.label :first_name %>
     <%= form.text_field :first_name %>
   </div>
-  <div>
-    <%= form.label :last_name %><br>
+  <div class="field">
+    <%= form.label :last_name %>
     <%= form.text_field :last_name %>
   </div>
-  <div>
+  <div class="actions">
     <%= form.submit "Register" %>
+    <%= link_to "Sign in Instead", new_session_path, class: "button" %>
+    <%= link_to "Continue as Guest", books_path, class: "button" %>
   </div>
 <% end %>
- <div style="margin-top: 1em; display: flex; gap: 0.5em;">
-  <%= button_to "Sign in", new_session_path, method: :get %>
-  <%= button_to "Continue as Guest", books_path, method: :get %>
-</div>
+ 
