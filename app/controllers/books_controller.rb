@@ -7,6 +7,7 @@ class BooksController < ApplicationController
         if @book.rented? && @book.user == Current.user
             @book.set_returned
             if @book.save
+                ActivityLog.create!(user: current_user, action: "return", record_type: "Book", record_id: @book.id, description: "Book '#{@book.title}' returned by #{current_user.email_address}")
                 redirect_to @book, notice: "Book returned successfully."
             else
                 redirect_to @book, alert: "Failed to return the book."
@@ -31,6 +32,7 @@ class BooksController < ApplicationController
         if !@book.rented?
             @book.set_rented
             if @book.save
+                ActivityLog.create!(user: current_user, action: "rent", record_type: "Book", record_id: @book.id, description: "Book '#{@book.title}' rented by #{current_user.email_address}")
                 redirect_to @book, notice: "You have successfully rented the book."
             else
                 redirect_to @book, alert: "Failed to rent the book."
@@ -51,6 +53,7 @@ class BooksController < ApplicationController
         @book.status = "Available"
 
         if @book.save
+            ActivityLog.create!(user: current_user, action: "create", record_type: "Book", record_id: @book.id, description: "Book '#{@book.title}' created by #{current_user.email_address}")
             redirect_to @book, status: :see_other
         else
             render :new, status: :unprocessable_entity
@@ -64,6 +67,7 @@ class BooksController < ApplicationController
     def update
         authorize @book
         if @book.update(book_params)
+            ActivityLog.create!(user: current_user, action: "update", record_type: "Book", record_id: @book.id, description: "Book '#{@book.title}' updated by #{current_user.email_address}.")
             redirect_to @book
         else
             render :edit, status: :unprocessable_entity
@@ -72,6 +76,7 @@ class BooksController < ApplicationController
 
     def destroy
         authorize @book
+        ActivityLog.create!(user: current_user, action: "destroy", record_type: "Book", record_id: @book.id, description: "Book '#{@book.title}' deleted by #{current_user.email_address}")
         @book.destroy
         redirect_to books_path
     end
