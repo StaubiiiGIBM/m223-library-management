@@ -1,24 +1,29 @@
-# README
+# Library-management
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This library management Application is used to manage books in a library.
 
-Things you may want to cover:
+Dependencies:
+  - Ruby 3.4
+  - Ruby on Rails 8.0
+  - Git
+  - SQLite3
 
-* Ruby version
+How to set up.
 
-* System dependencies
+1. Download and unpack Source code
+    - Zip file
+    - `git clone https://github.com/StaubiiiGIBM/m223-library-management.git`
 
-* Configuration
+2. Open project directory
 
-* Database creation
+3. Install Gems
+   - `bundle install`
 
-* Database initialization
+4. Create the Database
+   - `bin/rails db:create`
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+5. Run the migrations
+   - `bin/rails db:migrate`
+  
+6. Start the server
+   - `bundle exec rails server`
