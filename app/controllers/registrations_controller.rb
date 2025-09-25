@@ -15,6 +15,7 @@ class RegistrationsController < ApplicationController
     end
     @user = User.new(user_params)
     if @user.save
+      ActivityLog.create!(user_email: @user.email_address, action: "create", record_type: "User", record_id: @user.id, description: "User with email:'#{@user.email_address}' signed up as: '#{@user.first_name} #{@user.last_name}'.")
       redirect_to new_session_path, notice: "Registration successful. Please log in."
     else
       render :new, status: :unprocessable_entity

@@ -10,16 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_25_100000) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_25_110000) do
   create_table "activity_logs", force: :cascade do |t|
     t.string "action"
     t.string "record_type"
     t.integer "record_id"
     t.text "description"
-    t.integer "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_activity_logs_on_user_id"
+    t.string "user_email"
   end
 
   create_table "books", force: :cascade do |t|
@@ -53,7 +52,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_25_100000) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
-  add_foreign_key "activity_logs", "users"
   add_foreign_key "books", "users"
   add_foreign_key "sessions", "users"
 end

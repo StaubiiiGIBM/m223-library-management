@@ -1,4 +1,3 @@
 class ActivityLog < ApplicationRecord
-  belongs_to :user, optional: true
-  validates :action, :record_type, :record_id, :description, presence: true
+  validates :action, :record_type, :record_id, :description, :user_email, presence: true
 end
