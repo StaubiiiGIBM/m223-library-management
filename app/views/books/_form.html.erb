@@ -12,21 +12,22 @@
 
   <div class="field">
     <%= form.label :title %>
-    <%= form.text_field :title %>
+    <%= form.text_field :title, maxlength: 255, oninput: "document.getElementById('title_length').innerText = this.value.length" %>
+    <small>Length: <span id="title_length"><%= book.title&.length || 0 %></span>/255</small>
   </div>
-
 
   <div class="field">
     <%= form.label :description %>
-    <%= form.text_area :description %>
+    <%= form.text_area :description, maxlength: 1000, oninput: "document.getElementById('description_length').innerText = this.value.length" %>
+    <small>Length: <span id="description_length"><%= book.description&.length || 0 %></span>/1000</small>
   </div>
 
-    <div class="actions" style="text-align: left; display: flex; gap: 0.5em;">
-      <%= form.submit %>
-      <% if defined?(show_book_path) && show_book_path %>
-        <%= button_to "Show this book", show_book_path, method: :get %>
-      <% end %>
+  <div class="actions" style="text-align: left; display: flex; gap: 0.5em;">
+    <%= form.submit %>
+    <% if defined?(show_book_path) && show_book_path %>
+      <%= button_to "Show this book", show_book_path, method: :get %>
+    <% end %>
   <%= link_to "Cancel", books_path, class: "button" %>
-    </div>
+  </div>
 <% end %>
 

@@ -13,8 +13,8 @@
     <tbody>
       <% @books.each do |book| %>
         <tr>
-          <td><%= book.title %></td>
-          <td><%= book.description %></td>
+          <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><%= book.title %></td>
+          <td style="max-width: 500px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><%= book.description %></td>
           <td style="text-align: center;"><%= book.last_rented %></td>
           <td>
             <div class="action-buttons" style="display: flex; gap: 0.5em; justify-content: flex-start;">
