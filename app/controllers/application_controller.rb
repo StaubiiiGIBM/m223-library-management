@@ -1,6 +1,7 @@
 include Pundit
 class ApplicationController < ActionController::Base
   before_action :set_user
+  helper_method :current_user
 
   private
   def set_user
