@@ -1,16 +1,19 @@
 class Admin::UsersController < ApplicationController
+  include Pundit
   before_action :require_authentication
-  before_action :require_admin
   before_action :set_managed_user, only: [:edit, :update, :destroy]
 
   def index
+    authorize User
     @users = User.all
   end
 
   def edit
+    authorize User
   end
 
   def update
+    authorize User
     if @managed_user.update(user_params)
       redirect_to admin_users_path, notice: "User updated successfully."
     else
@@ -19,6 +22,7 @@ class Admin::UsersController < ApplicationController
   end
 
   def destroy
+    authorize User
     begin
       @managed_user.destroy
       redirect_to admin_users_path, notice: "User deleted."

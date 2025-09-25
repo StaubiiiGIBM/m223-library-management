@@ -27,6 +27,10 @@ class BookPolicy
     user.present? && book.user == user
   end
 
+  def new?
+    user&.admin?
+  end
+
   def create?
     user&.admin?
   end
