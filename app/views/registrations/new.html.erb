@@ -1,5 +1,11 @@
 <h1>Register</h1>
 
+<% if flash[:alert] %>
+  <div style="color: red; margin-bottom: 1em;">
+    <strong><%= flash[:alert] %></strong>
+  </div>
+<% end %>
+
 <% if @user.errors.any? %>
   <div style="color: red; margin-bottom: 1em;">
     <strong>

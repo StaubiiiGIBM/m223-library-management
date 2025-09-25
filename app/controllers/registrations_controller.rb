@@ -6,6 +6,13 @@ class RegistrationsController < ApplicationController
   end
 
   def create
+    password = params[:user][:password] if params[:user]
+    if password.nil? || password.length < 12
+      flash.now[:alert] = "Password must be at least 12 characters long."
+      @user = User.new(user_params)
+      render :new, status: :unprocessable_entity
+      return
+    end
     @user = User.new(user_params)
     if @user.save
       redirect_to new_session_path, notice: "Registration successful. Please log in."
