@@ -5,7 +5,9 @@ Rails.application.routes.draw do
   resources :registrations, only: [:new, :create]
   resource :session
   resources :passwords, param: :token
-  resource :user, only: [:show]
+  resource :user, only: [:show] do
+    get 'rented_books', to: 'users#rented_books', as: :rented_books
+  end
   resources :books do
     member do
       post 'rent', to: 'books#rent', as: :rent

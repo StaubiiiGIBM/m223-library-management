@@ -1,0 +1,32 @@
+<h1>My Rented Books</h1>
+
+<% if @books && @books.any? %>
+  <table class="books-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th style="width: 1%; white-space: nowrap;">Rented At</th>
+        <th style="width: 1%; white-space: nowrap;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @books.each do |book| %>
+        <tr>
+          <td><%= book.title %></td>
+          <td><%= book.description %></td>
+          <td style="text-align: center;"><%= book.last_rented %></td>
+          <td>
+            <div class="action-buttons" style="display: flex; gap: 0.5em; justify-content: flex-start;">
+              <%= button_to book_path(book), method: :get, title: "Show", class: "icon-button" do %>
+                &#128214;
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>You have not rented any books.</p>
+<% end %>

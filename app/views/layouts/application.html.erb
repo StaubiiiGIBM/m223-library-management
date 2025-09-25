@@ -35,6 +35,7 @@
           <% end %>
           <% if authenticated? %>
             <%= button_to "My Profile", user_path, method: :get, class: "button" %>
+            <%= button_to "My Rented Books", rented_books_user_path, method: :get, class: "button" %>
           <% end %>
         </nav>
         <div class="header">
