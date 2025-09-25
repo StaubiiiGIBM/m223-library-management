@@ -11,10 +11,11 @@ Dependencies:
 How to set up.
 
 1. Download and unpack Source code
-    - Zip file
+    - Zip file or,
     - `git clone https://github.com/StaubiiiGIBM/m223-library-management.git`
 
 2. Open project directory
+    - `cd m223-library-management`
 
 3. Install Gems
    - `bundle install`
@@ -22,8 +23,11 @@ How to set up.
 4. Create the Database
    - `bin/rails db:create`
 
-5. Run the migrations
+5. Run the migrations if needed
    - `bin/rails db:migrate`
   
 6. Start the server
-   - `bundle exec rails server`
+   - `bin/rails server`
+  
+7. Run seeds if needed
+   - `bin/rails db:seed`
