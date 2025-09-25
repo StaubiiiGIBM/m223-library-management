@@ -2,6 +2,10 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :users, only: [:index, :edit, :update, :destroy]
   end
+  namespace :admin do
+    resources :activity_logs, only: [:index], path: 'activity'
+    resources :users, only: [:index, :edit, :update, :destroy]
+  end
   resources :registrations, only: [:new, :create]
   resource :session
   resources :passwords, param: :token

@@ -30,8 +30,11 @@
       <div class="main-nav-row">
         <nav class="nav-buttons">
           <%= button_to "Books", books_path, method: :get, class: "button" %>
-          <% if authenticated? && @user.admin? %>
+          <% if authenticated? && policy(User).index? %>
             <%= button_to "Users", admin_users_path, method: :get, class: "button" %>
+            <% if policy(ActivityLog).index? %>
+              <%= button_to "Activity Logs", admin_activity_logs_path, method: :get, class: "button" %>
+            <% end %>
           <% end %>
           <% if authenticated? %>
             <%= button_to "My Profile", user_path, method: :get, class: "button" %>
